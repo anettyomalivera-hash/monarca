@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colegio Monarca – Vive, Construye, Transforma</title>
+  <meta name="description" content="Colegio Monarca ofrece educación básica de calidad en Temixco, Morelos. Formación integral, valores y ambiente seguro para tus hijos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --orange:       #F06A20;
+      --orange-light: #FF934F;
+      --orange-pale:  #FFF1E6;
+      --orange-deep:  #C4511A;
+      --yellow:       #FFCD3C;
+      --yellow-pale:  #FFF9E1;
+      --teal:         #2EB8A0;
+      --teal-pale:    #E0FAF5;
+      --blue:         #3A96D8;
+      --blue-pale:    #E4F3FC;
+      --pink:         #F2608A;
+      --pink-pale:    #FDE9F0;
+      --green:        #52B44B;
+      --green-pale:   #E8F7E7;
+      --ink:          #1E1810;
+      --ink-mid:      #4A3F35;
+      --ink-muted:    #897060;
+      --cream:        #FDFAF6;
+      --white:        #FFFFFF;
+      --border:       #EDE6DD;
+      --ff-head:      'Nunito', sans-serif;
+      --ff-serif:     'Lora', Georgia, serif;
+      --r-sm: 10px; --r-md: 18px; --r-lg: 28px; --r-xl: 40px;
+      --shadow-sm: 0 2px 10px rgba(30,24,16,.07);
+      --shadow-md: 0 6px 28px rgba(30,24,16,.10);
+      --shadow-lg: 0 14px 48px rgba(30,24,16,.11);
+      --ease: cubic-bezier(.22,1,.36,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--ff-head); background: var(--white); color: var(--ink); line-height: 1.65; overflow-x: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .section    { padding: 88px 0; }
+    .section--cream { background: var(--cream); }
+
+    .tag {
+      display: inline-block; font-size: .72rem; font-weight: 800;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--orange); background: var(--orange-pale);
+      border-radius: 100px; padding: 5px 14px; margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: var(--ff-serif);
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-weight: 600; line-height: 1.18;
+      letter-spacing: -.015em; color: var(--ink);
+    }
+    .section-lead { font-size: 1.02rem; color: var(--ink-muted); max-width: 520px; line-height: 1.8; margin-top: 12px; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: var(--ff-head); font-size: .92rem; font-weight: 800;
+      border-radius: 100px; padding: 13px 28px;
+      transition: transform .2s var(--ease), box-shadow .2s var(--ease), background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn--primary { background: var(--orange); color: var(--white); box-shadow: 0 4px 18px rgba(240,106,32,.34); }
+    .btn--primary:hover { background: var(--orange-deep); box-shadow: 0 8px 26px rgba(240,106,32,.42); }
+    .btn--outline { background: transparent; color: var(--orange); border: 2.5px solid var(--orange); }
+    .btn--outline:hover { background: var(--orange-pale); }
+    .btn--white { background: var(--white); color: var(--orange); box-shadow: 0 4px 18px rgba(0,0,0,.10); }
+    .btn--white:hover { background: #fff5ee; }
+    .btn--outline-white {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: transparent; color: var(--white);
+      border: 2.5px solid rgba(255,255,255,.5);
+      font-family: var(--ff-head); font-size: .92rem; font-weight: 800;
+      border-radius: 100px; padding: 13px 28px;
+      transition: background .2s, transform .2s var(--ease);
+    }
+    .btn--outline-white:hover { background: rgba(255,255,255,.12); transform: translateY(-2px); }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── NAVBAR ── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0 24px; height: 68px; display: flex; align-items: center;
+      transition: background .3s, box-shadow .3s;
+    }
+    .nav.scrolled { background: rgba(255,255,255,.95); backdrop-filter: blur(14px); box-shadow: 0 2px 18px rgba(0,0,0,.07); }
+    .nav__inner { max-width: 1160px; width: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .nav__logo { display: flex; align-items: center; gap: 10px; }
+    .nav__logo-mark { width: 40px; height: 40px; border-radius: 12px; background: var(--orange); display: flex; align-items: center; justify-content: center; }
+    .nav__logo-mark svg { width: 24px; height: 24px; }
+    .nav__logo-text { font-size: 1.1rem; font-weight: 900; color: var(--ink); line-height: 1.1; }
+    .nav__logo-text span { display: block; font-size: .62rem; font-weight: 600; color: var(--ink-muted); letter-spacing: .07em; text-transform: uppercase; }
+    .nav__links { display: flex; align-items: center; gap: 28px; }
+    .nav__links a { font-size: .88rem; font-weight: 700; color: var(--ink-mid); transition: color .2s; }
+    .nav__links a:hover { color: var(--orange); }
+    .nav__cta { display: flex; gap: 10px; }
+    .nav__burger { display: none; flex-direction: column; gap: 5px; padding: 8px; }
+    .nav__burger span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; }
+    .mobile-menu { display: none; position: fixed; inset: 68px 0 0; background: var(--white); z-index: 99; flex-direction: column; padding: 28px 24px; gap: 4px; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 1.05rem; font-weight: 700; color: var(--ink); padding: 12px 0; border-bottom: 1px solid var(--border); transition: color .2s; }
+    .mobile-menu a:hover { color: var(--orange); }
+    .mobile-menu .btn { margin-top: 16px; justify-content: center; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100svh;
+      background: linear-gradient(160deg, #FFF8F2 0%, #FFF3E0 55%, #FFFAF5 100%);
+      display: flex; align-items: center;
+      padding-top: 68px; position: relative; overflow: hidden;
+    }
+    .hero__blob { position: absolute; border-radius: 50%; filter: blur(64px); pointer-events: none; }
+    .hero__blob--1 { width: 520px; height: 520px; background: rgba(255,147,79,.16); top: -100px; right: -100px; }
+    .hero__blob--2 { width: 360px; height: 360px; background: rgba(255,205,60,.18); bottom: 40px; left: -80px; }
+    .hero__blob--3 { width: 260px; height: 260px; background: rgba(46,184,160,.12); top: 45%; right: 32%; }
+    .hero__inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; position: relative; z-index: 2; }
+    .hero__badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: 100px; padding: 6px 16px;
+      font-size: .74rem; font-weight: 800; letter-spacing: .06em;
+      color: var(--ink-mid); text-transform: uppercase; margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero__badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+    .hero__title { font-family: var(--ff-serif); font-size: clamp(2.4rem, 5.5vw, 3.8rem); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; color: var(--ink); margin-bottom: 20px; }
+    .hero__title .accent { color: var(--orange); font-style: italic; }
+    .hero__sub { font-size: 1.05rem; color: var(--ink-muted); line-height: 1.8; max-width: 460px; margin-bottom: 36px; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 44px; }
+    .hero__stats { display: flex; gap: 32px; padding-top: 28px; border-top: 1.5px solid var(--border); }
+    .hero__stat-num { font-size: 2rem; font-weight: 900; color: var(--orange); line-height: 1; }
+    .hero__stat-label { font-size: .76rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .05em; margin-top: 3px; }
+    .hero__visual { position: relative; }
+    .hero__main-img { border-radius: var(--r-xl); overflow: hidden; aspect-ratio: 4/5; background: linear-gradient(145deg, #FFE0C8 0%, #FFB380 100%); box-shadow: var(--shadow-lg); }
+    .hero__main-img img { width: 100%; height: 100%; object-fit: cover; }
+    .hero__card {
+      position: absolute; background: var(--white); border-radius: var(--r-md);
+      padding: 14px 18px; box-shadow: var(--shadow-md);
+      display: flex; align-items: center; gap: 10px;
+      animation: floatY 3s ease-in-out infinite;
+    }
+    .hero__card--top { top: -16px; right: -20px; animation-delay: .5s; }
+    .hero__card--bot { bottom: 40px; left: -24px; animation-delay: 1.3s; }
+    .hero__card-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+    .hero__card-label { font-size: .72rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .05em; }
+    .hero__card-value { font-size: .9rem; font-weight: 800; color: var(--ink); }
+    @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+
+    /* ── ABOUT ── */
+    .about__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .about__mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px; gap: 14px; position: relative; }
+    .about__tile { border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow-sm); }
+    .about__tile img { width: 100%; height: 100%; object-fit: cover; }
+    .about__tile--tall { grid-row: span 2; border-radius: var(--r-lg); }
+    .about__tile--a { background: linear-gradient(145deg,#FFD6B3,#FF934F); }
+    .about__tile--b { background: linear-gradient(145deg,#B8EFE6,#2EB8A0); }
+    .about__tile--c { background: linear-gradient(145deg,#FFF0B3,#FFCD3C); }
+    .tile-ph { width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.75); }
+    .tile-ph span:first-child { font-size: 2.4rem; }
+    .about__badge-fl {
+      position: absolute; bottom: -18px; right: -18px;
+      background: var(--orange); color: var(--white);
+      border-radius: var(--r-md); padding: 18px 22px;
+      box-shadow: var(--shadow-lg);
+    }
+    .about__badge-fl .num { font-size: 2.2rem; font-weight: 900; line-height: 1; }
+    .about__badge-fl .lbl { font-size: .75rem; font-weight: 700; opacity: .85; margin-top: 2px; }
+    .about__vals { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+    .about__val { display: flex; align-items: center; gap: 10px; background: var(--cream); border-radius: var(--r-sm); padding: 11px 14px; font-size: .88rem; font-weight: 700; }
+    .about__val-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ── SERVICES ── */
+    .svc-intro { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 44px; gap: 24px; }
+    .svc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .svc-card { border-radius: var(--r-lg); padding: 30px; border: 1.5px solid var(--border); background: var(--white); transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s; }
+    .svc-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: transparent; }
+    .svc-card__icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; margin-bottom: 20px; }
+    .svc-card h3 { font-size: 1.05rem; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+    .svc-card p { font-size: .875rem; color: var(--ink-muted); line-height: 1.7; }
+    .svc-card--feat { background: var(--orange); border-color: var(--orange); }
+    .svc-card--feat .svc-card__icon { background: rgba(255,255,255,.22); }
+    .svc-card--feat h3, .svc-card--feat p { color: var(--white); }
+    .svc-card--feat p { opacity: .82; }
+
+    /* ── BENEFITS ── */
+    .ben-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border-radius: var(--r-xl); overflow: hidden; box-shadow: var(--shadow-lg); }
+    .ben-item { background: var(--white); padding: 40px 44px; border: 1.5px solid var(--border); transition: background .25s; }
+    .ben-item:hover { background: #FFFBF7; }
+    .ben-item__icon { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 18px; }
+    .ben-item h3 { font-size: 1.1rem; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+    .ben-item p { font-size: .88rem; color: var(--ink-muted); line-height: 1.72; }
+
+    /* ── FACTS ── */
+    .facts-shell {
+      background: linear-gradient(150deg, #FFF8F0 0%, #FFF3E5 55%, #FFFAF5 100%);
+      border-radius: var(--r-xl); padding: 72px 56px;
+      position: relative; overflow: hidden;
+    }
+    .facts-shell::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 50% 70% at 0% 100%, rgba(255,205,60,.18), transparent),
+                  radial-gradient(ellipse 40% 60% at 100% 0%, rgba(46,184,160,.12), transparent);
+      pointer-events: none;
+    }
+    .facts-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; position: relative; z-index: 1; }
+    .fact-card { background: var(--white); border-radius: var(--r-lg); padding: 30px 26px; border: 1.5px solid var(--border); box-shadow: var(--shadow-sm); transition: transform .3s var(--ease), box-shadow .3s; }
+    .fact-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .fact-pill { display: inline-block; border-radius: 100px; padding: 4px 12px; font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 14px; }
+    .fact-num { font-size: 2.8rem; font-weight: 900; line-height: 1; margin-bottom: 8px; }
+    .fact-card h3 { font-size: .95rem; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+    .fact-card p { font-size: .84rem; color: var(--ink-muted); line-height: 1.7; }
+
+    /* ── GALLERY ── */
+    .gal-grid { display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: 210px 210px; gap: 14px; }
+    .gal-item { border-radius: var(--r-md); overflow: hidden; position: relative; cursor: pointer; }
+    .gal-item:first-child { grid-column: span 2; grid-row: span 2; border-radius: var(--r-lg); }
+    .gal-item:nth-child(4) { grid-column: span 2; }
+    .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); display: block; }
+    .gal-item:hover img { transform: scale(1.05); }
+    .gal-ph { width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px; }
+    .gal-ph span:first-child { font-size: 2.8rem; }
+    .gal-ph span:last-child { font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase; }
+    .gal-item:nth-child(1) .gal-ph { background: linear-gradient(145deg,#FFE0CC,#FFB07A); color:rgba(120,60,20,.55); }
+    .gal-item:nth-child(2) .gal-ph { background: linear-gradient(145deg,#D4F5EF,#7FD8CA); color:rgba(15,80,70,.55); }
+    .gal-item:nth-child(3) .gal-ph { background: linear-gradient(145deg,#FFF0B3,#FFD04A); color:rgba(100,70,10,.55); }
+    .gal-item:nth-child(4) .gal-ph { background: linear-gradient(145deg,#D5ECFF,#85C0F0); color:rgba(20,60,100,.55); }
+    .gal-item:nth-child(5) .gal-ph { background: linear-gradient(145deg,#E0F5D8,#88D470); color:rgba(25,75,20,.55); }
+    .gal-overlay { position: absolute; inset: 0; background: rgba(240,106,32,.52); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .3s; }
+    .gal-overlay span { color: var(--white); font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .gal-item:hover .gal-overlay { opacity: 1; }
+
+    /* ── CTA BAND ── */
+    .cta-band { background: var(--orange); padding: 80px 0; position: relative; overflow: hidden; }
+    .cta-band::after { content: ''; position: absolute; width: 400px; height: 400px; border-radius: 50%; border: 44px solid rgba(255,255,255,.06); right: -90px; top: -110px; pointer-events: none; }
+    .cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; position: relative; z-index: 1; }
+    .cta-title { font-family: var(--ff-serif); font-size: clamp(1.6rem,3.2vw,2.3rem); font-weight: 600; color: var(--white); line-height: 1.18; }
+    .cta-sub { font-size: .95rem; color: rgba(255,255,255,.75); margin-top: 8px; }
+    .cta-acts { display: flex; gap: 12px; flex-shrink: 0; }
+
+    /* ── MAP ── */
+    .map-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: start; }
+    .map-details { display: flex; flex-direction: column; gap: 14px; margin-top: 26px; }
+    .map-det { display: flex; align-items: flex-start; gap: 12px; }
+    .map-det__icon { width: 42px; height: 42px; border-radius: 12px; background: var(--orange-pale); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .map-det__label { font-size: .72rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .05em; }
+    .map-det__val { font-size: .9rem; font-weight: 700; color: var(--ink); margin-top: 2px; }
+    .map-frame { border-radius: var(--r-lg); overflow: hidden; height: 420px; box-shadow: var(--shadow-lg); }
+    .map-frame iframe { width: 100%; height: 100%; border: 0; }
+
+    /* ── CONTACT ── */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+    .contact-form { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--r-xl); padding: 44px; box-shadow: var(--shadow-md); }
+    .contact-form h3 { font-family: var(--ff-serif); font-size: 1.5rem; font-weight: 600; color: var(--ink); margin-bottom: 26px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+    .form-group label { font-size: .78rem; font-weight: 800; color: var(--ink-mid); }
+    .form-group input, .form-group select, .form-group textarea { border: 1.5px solid var(--border); border-radius: var(--r-sm); padding: 11px 14px; font-family: var(--ff-head); font-size: .9rem; color: var(--ink); background: var(--white); outline: none; resize: vertical; transition: border-color .2s, box-shadow .2s; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(240,106,32,.12); }
+    .form-group textarea { height: 96px; }
+    .form-group select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23897060' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+
+    .channel { display: flex; align-items: center; gap: 14px; background: var(--cream); border-radius: var(--r-md); padding: 16px 20px; margin-bottom: 12px; }
+    .channel__ico { width: 44px; height: 44px; border-radius: 13px; background: var(--orange-pale); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .channel__label { font-size: .72rem; font-weight: 800; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .05em; }
+    .channel__val { font-size: .92rem; font-weight: 800; color: var(--ink); margin-top: 2px; }
+    .social-row { display: flex; gap: 10px; margin-top: 20px; }
+    .soc-btn { width: 46px; height: 46px; border-radius: 13px; background: var(--cream); border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; transition: background .2s, border-color .2s, transform .2s; }
+    .soc-btn svg { width: 20px; height: 20px; fill: var(--ink-muted); transition: fill .2s; }
+    .soc-btn:hover { background: var(--orange); border-color: var(--orange); transform: translateY(-3px); }
+    .soc-btn:hover svg { fill: white; }
+
+    /* ── FOOTER ── */
+    .footer { background: #1E1810; color: var(--white); padding: 60px 0 28px; }
+    .footer__top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 44px; padding-bottom: 44px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .footer__brand { font-size: 1.25rem; font-weight: 900; color: var(--white); margin-bottom: 8px; }
+    .footer__tagline { font-size: .85rem; color: rgba(255,255,255,.38); font-style: italic; margin-bottom: 22px; }
+    .footer__socials { display: flex; gap: 8px; }
+    .footer__socials a { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; transition: background .2s, border-color .2s; }
+    .footer__socials a:hover { background: var(--orange); border-color: var(--orange); }
+    .footer__socials svg { width: 16px; height: 16px; fill: rgba(255,255,255,.5); transition: fill .2s; }
+    .footer__socials a:hover svg { fill: white; }
+    .footer__col-title { font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-bottom: 14px; }
+    .footer__col ul { display: flex; flex-direction: column; gap: 9px; }
+    .footer__col ul a { font-size: .86rem; font-weight: 600; color: rgba(255,255,255,.5); transition: color .2s; }
+    .footer__col ul a:hover { color: var(--white); }
+    .footer__bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 26px; gap: 16px; flex-wrap: wrap; }
+    .footer__copy { font-size: .78rem; color: rgba(255,255,255,.28); }
+    .footer__legal { display: flex; gap: 22px; }
+    .footer__legal a { font-size: .78rem; color: rgba(255,255,255,.28); transition: color .2s; }
+    .footer__legal a:hover { color: rgba(255,255,255,.7); }
+
+    /* ── TOAST ── */
+    .toast { position: fixed; bottom: 24px; right: 24px; background: var(--ink); color: var(--white); border-radius: var(--r-md); padding: 14px 20px; font-size: .9rem; font-weight: 700; box-shadow: var(--shadow-lg); transform: translateY(70px); opacity: 0; transition: transform .4s var(--ease), opacity .4s; z-index: 200; }
+    .toast.show { transform: none; opacity: 1; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .svc-grid { grid-template-columns: repeat(2,1fr); }
+      .footer__top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 860px) {
+      .hero__inner { grid-template-columns: 1fr; }
+      .hero__visual { display: none; }
+      .about__grid, .map-grid, .contact-grid { grid-template-columns: 1fr; }
+      .ben-grid { grid-template-columns: 1fr; }
+      .facts-grid { grid-template-columns: 1fr 1fr; }
+      .cta-inner { flex-direction: column; text-align: center; }
+      .cta-acts { justify-content: center; }
+      .svc-intro { flex-direction: column; align-items: flex-start; }
+      .gal-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gal-item:first-child { grid-column: span 2; }
+      .gal-item:nth-child(4) { grid-column: span 1; }
+      .facts-shell { padding: 48px 28px; }
+    }
+    @media (max-width: 640px) {
+      .section { padding: 60px 0; }
+      .nav__links, .nav__cta .btn--outline { display: none; }
+      .nav__burger { display: flex; }
+      .svc-grid, .facts-grid { grid-template-columns: 1fr; }
+      .about__vals { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-form { padding: 26px 18px; }
+      .footer__top { grid-template-columns: 1fr; gap: 28px; }
+      .footer__bottom { flex-direction: column; text-align: center; }
+      .gal-grid { grid-template-columns: 1fr; }
+      .gal-item:first-child, .gal-item:nth-child(4) { grid-column: span 1; }
+      .hero__stats { gap: 20px; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav" aria-label="Navegación principal">
+  <div class="nav__inner">
+    <a href="#inicio" class="nav__logo">
+      <div class="nav__logo-mark">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="9"  cy="13" rx="8"  ry="10" fill="white" fill-opacity=".9" transform="rotate(-15 9 13)"/>
+          <ellipse cx="23" cy="13" rx="8"  ry="10" fill="white" fill-opacity=".9" transform="rotate(15 23 13)"/>
+          <ellipse cx="9"  cy="23" rx="6"  ry="7"  fill="white" fill-opacity=".7" transform="rotate(12 9 23)"/>
+          <ellipse cx="23" cy="23" rx="6"  ry="7"  fill="white" fill-opacity=".7" transform="rotate(-12 23 23)"/>
+          <path d="M15.5 8 Q16 18 16 26" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="nav__logo-text">
+        Colegio Monarca
+        <span>Vive · Construye · Transforma</span>
+      </div>
+    </a>
+    <ul class="nav__links">
+      <li><a href="#quienes-somos">Nosotros</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#beneficios">Beneficios</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#ubicacion">Ubicación</a></li>
+    </ul>
+    <div class="nav__cta">
+      <a href="#contacto" class="btn btn--outline">Contacto</a>
+      <a href="#contacto" class="btn btn--primary">Inscripciones</a>
+    </div>
+    <button class="nav__burger" id="burger" aria-label="Menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#quienes-somos">Nosotros</a>
+  <a href="#servicios">Servicios</a>
+  <a href="#beneficios">Beneficios</a>
+  <a href="#galeria">Galería</a>
+  <a href="#ubicacion">Ubicación</a>
+  <a href="#contacto" class="btn btn--primary">Solicitar información</a>
+</div>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero__blob hero__blob--1"></div>
+  <div class="hero__blob hero__blob--2"></div>
+  <div class="hero__blob hero__blob--3"></div>
+  <div class="container">
+    <div class="hero__inner">
+      <div>
+        <div class="hero__badge">
+          <div class="hero__badge-dot"></div>
+          Educación Básica · Temixco, Morelos
+        </div>
+        <h1 class="hero__title">
+          Donde cada niño<br/>
+          <span class="accent">crece, juega</span><br/>
+          y transforma su mundo
+        </h1>
+        <p class="hero__sub">
+          En Colegio Monarca formamos personas íntegras a través de educación de calidad,
+          valores sólidos y un ambiente seguro y cálido que tus hijos merecen.
+        </p>
+        <div class="hero__actions">
+          <a href="#contacto" class="btn btn--primary">Solicitar información</a>
+          <a href="#quienes-somos" class="btn btn--outline">Conocer el colegio</a>
+        </div>
+        <div class="hero__stats">
+          <div><div class="hero__stat-num">20+</div><div class="hero__stat-label">Años formando niños</div></div>
+          <div><div class="hero__stat-num">6</div><div class="hero__stat-label">Grados de primaria</div></div>
+          <div><div class="hero__stat-num">100%</div><div class="hero__stat-label">Compromiso contigo</div></div>
+        </div>
+      </div>
+      <div class="hero__visual reveal">
+        <div class="hero__main-img">
+          <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=700&auto=format&fit=crop&q=80" alt="Niños felices aprendiendo" onerror="this.style.display='none'" />
+        </div>
+        <div class="hero__card hero__card--top">
+          <div class="hero__card-icon" style="background:var(--teal-pale);">🎓</div>
+          <div><div class="hero__card-label">Fundado en</div><div class="hero__card-value">2003</div></div>
+        </div>
+        <div class="hero__card hero__card--bot">
+          <div class="hero__card-icon" style="background:var(--yellow-pale);">⭐</div>
+          <div><div class="hero__card-label">Ambiente</div><div class="hero__card-value">Seguro y cálido</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- QUIÉNES SOMOS -->
+<section class="section" id="quienes-somos">
+  <div class="container">
+    <div class="about__grid">
+      <div class="reveal">
+        <div class="about__mosaic">
+          <div class="about__tile about__tile--tall about__tile--a">
+            <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=500&auto=format&fit=crop&q=80" alt="Alumnos aprendiendo" onerror="this.parentElement.innerHTML='<div class=tile-ph><span>📚</span><span>Aprendizaje</span></div>'" />
+          </div>
+          <div class="about__tile about__tile--b">
+            <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=400&auto=format&fit=crop&q=80" alt="Maestra con alumnos" onerror="this.parentElement.innerHTML='<div class=tile-ph><span>🎨</span><span>Arte</span></div>'" />
+          </div>
+          <div class="about__tile about__tile--c">
+            <img src="https://images.unsplash.com/photo-1567057419565-4349c49d8a04?w=400&auto=format&fit=crop&q=80" alt="Niños jugando" onerror="this.parentElement.innerHTML='<div class=tile-ph><span>⚽</span><span>Recreo</span></div>'" />
+          </div>
+          <div class="about__badge-fl">
+            <div class="num">68+</div>
+            <div class="lbl">Alumnos felices</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal" style="transition-delay:.12s">
+        <div class="tag">¿Quiénes somos?</div>
+        <h2 class="section-title">Un colegio que forma personas, no solo estudiantes</h2>
+        <p class="section-lead">
+          Desde 2003, Colegio Monarca es una institución educativa privada en Temixco, Morelos,
+          dedicada a la formación integral de niños en primaria. Combinamos excelencia académica
+          con desarrollo personal en un ambiente seguro, cálido y estimulante.
+        </p>
+        <p style="font-size:.93rem;color:var(--ink-muted);line-height:1.8;margin-top:14px;">
+          Docentes altamente capacitados y comprometidos acompañan a cada alumno. Creemos que una
+          buena educación empieza con la confianza entre la escuela y las familias.
+        </p>
+        <div class="about__vals">
+          <div class="about__val"><div class="about__val-dot" style="background:var(--orange);"></div>Formación integral</div>
+          <div class="about__val"><div class="about__val-dot" style="background:var(--teal);"></div>Atención personalizada</div>
+          <div class="about__val"><div class="about__val-dot" style="background:var(--blue);"></div>Ambiente seguro</div>
+          <div class="about__val"><div class="about__val-dot" style="background:var(--green);"></div>Valores y principios</div>
+          <div class="about__val"><div class="about__val-dot" style="background:var(--pink);"></div>Excelencia académica</div>
+          <div class="about__val"><div class="about__val-dot" style="background:var(--yellow);"></div>Comunidad y familia</div>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="#contacto" class="btn btn--primary">Agenda una visita</a>
+          <a href="#servicios" class="btn btn--outline">Ver servicios</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SERVICIOS -->
+<section class="section section--cream" id="servicios">
+  <div class="container">
+    <div class="svc-intro">
+      <div class="reveal">
+        <div class="tag">Servicios educativos</div>
+        <h2 class="section-title">Una educación completa para el desarrollo de tu hijo</h2>
+      </div>
+      <p class="section-lead reveal" style="transition-delay:.1s;margin-top:0;max-width:320px;">
+        Programas pensados para impulsar el potencial de cada niño en todas las dimensiones de su crecimiento.
+      </p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card reveal"><div class="svc-card__icon" style="background:var(--orange-pale);">📖</div><h3>Primaria General (1.° – 6.°)</h3><p>Programa oficial SEP con docentes certificados, metodología activa y seguimiento personalizado del rendimiento académico de cada alumno.</p></div>
+      <div class="svc-card svc-card--feat reveal" style="transition-delay:.07s"><div class="svc-card__icon">⭐</div><h3>Formación en Valores</h3><p>Cultivamos respeto, responsabilidad y empatía en cada etapa del aprendizaje, formando ciudadanos íntegros desde pequeños.</p></div>
+      <div class="svc-card reveal" style="transition-delay:.14s"><div class="svc-card__icon" style="background:var(--teal-pale);">🎨</div><h3>Actividades Artísticas</h3><p>Expresión plástica, música y actividades creativas que estimulan la imaginación y el desarrollo cognitivo de los alumnos.</p></div>
+      <div class="svc-card reveal" style="transition-delay:.07s"><div class="svc-card__icon" style="background:var(--yellow-pale);">⚽</div><h3>Educación Física</h3><p>Actividad física y deporte que promueve hábitos saludables, trabajo en equipo y bienestar integral desde temprana edad.</p></div>
+      <div class="svc-card reveal" style="transition-delay:.14s"><div class="svc-card__icon" style="background:var(--pink-pale);">💛</div><h3>Desarrollo Emocional</h3><p>Acompañamiento socioemocional para que cada niño desarrolle autoestima, resiliencia y habilidades de convivencia sana.</p></div>
+      <div class="svc-card reveal" style="transition-delay:.21s"><div class="svc-card__icon" style="background:var(--green-pale);">👨‍👩‍👧</div><h3>Vinculación Familia–Escuela</h3><p>Comunicación constante con los padres para garantizar un seguimiento integral del proceso educativo de cada alumno.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- BENEFICIOS -->
+<section class="section" id="beneficios">
+  <div class="container">
+    <div style="text-align:center;max-width:580px;margin:0 auto 48px;" class="reveal">
+      <div class="tag">¿Por qué elegirnos?</div>
+      <h2 class="section-title">Beneficios que marcan la diferencia</h2>
+      <p class="section-lead" style="margin:12px auto 0;">Elegir el colegio de tus hijos es una de las decisiones más importantes. Aquí te decimos por qué Colegio Monarca es la mejor opción.</p>
+    </div>
+    <div class="ben-grid reveal" style="transition-delay:.1s">
+      <div class="ben-item"><div class="ben-item__icon" style="background:var(--blue-pale);">🛡️</div><h3>Ambiente seguro y cuidado</h3><p>Instalaciones vigiladas y protocolos activos que garantizan el bienestar de cada alumno durante toda la jornada escolar.</p></div>
+      <div class="ben-item"><div class="ben-item__icon" style="background:var(--orange-pale);">👩‍🏫</div><h3>Atención personalizada</h3><p>Grupos pequeños que permiten a los docentes conocer a fondo a cada alumno, identificar fortalezas y apoyar sus áreas de oportunidad.</p></div>
+      <div class="ben-item"><div class="ben-item__icon" style="background:var(--green-pale);">🌱</div><h3>Formación en valores sólidos</h3><p>Sembramos principios que guiarán a los niños toda su vida: respeto, honestidad, solidaridad y responsabilidad social.</p></div>
+      <div class="ben-item"><div class="ben-item__icon" style="background:var(--yellow-pale);">🏫</div><h3>Instalaciones adecuadas</h3><p>Aulas iluminadas, áreas recreativas y ambientes que despiertan la curiosidad y creatividad de los alumnos cada día.</p></div>
+      <div class="ben-item"><div class="ben-item__icon" style="background:var(--teal-pale);">🤝</div><h3>Confianza para los padres</h3><p>Transparencia total: reportes de avance y canales abiertos para que siempre estés al tanto del progreso de tu hijo.</p></div>
+      <div class="ben-item"><div class="ben-item__icon" style="background:var(--pink-pale);">🎓</div><h3>Trayectoria comprobada</h3><p>Más de 20 años formando niños en Temixco, con una comunidad que nos respalda y docentes con amplia experiencia.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- DATOS CURIOSOS -->
+<section class="section section--cream" id="datos-curiosos">
+  <div class="container">
+    <div class="facts-shell">
+      <div style="text-align:center;max-width:560px;margin:0 auto 48px;" class="reveal">
+        <div class="tag">Datos curiosos</div>
+        <h2 class="section-title">¿Sabías que la infancia lo cambia todo?</h2>
+        <p class="section-lead" style="margin:12px auto 0;">La ciencia confirma lo que en Colegio Monarca practicamos cada día: la educación temprana es el mejor punto de partida.</p>
+      </div>
+      <div class="facts-grid">
+        <div class="fact-card reveal"><div class="fact-pill" style="background:var(--orange-pale);color:var(--orange-deep);">Neurociencia</div><div class="fact-num" style="color:var(--orange);">90%</div><h3>Del cerebro se desarrolla antes de los 6 años</h3><p>La etapa escolar básica es la ventana más importante para sentar las bases del aprendizaje y la inteligencia emocional.</p></div>
+        <div class="fact-card reveal" style="transition-delay:.08s"><div class="fact-pill" style="background:var(--teal-pale);color:#0F6E56;">Aprendizaje</div><div class="fact-num" style="color:var(--teal);">3×</div><h3>Los niños aprenden más jugando</h3><p>El aprendizaje lúdico genera hasta 3 veces más conexiones neuronales que los métodos puramente memorísticos.</p></div>
+        <div class="fact-card reveal" style="transition-delay:.16s"><div class="fact-pill" style="background:var(--yellow-pale);color:#7A5E00;">Carácter</div><div class="fact-num" style="color:var(--yellow);">85%</div><h3>Del carácter se forma en la infancia</h3><p>Los valores y la empatía se moldean principalmente durante los años escolares básicos, la etapa más decisiva.</p></div>
+        <div class="fact-card reveal" style="transition-delay:.04s"><div class="fact-pill" style="background:var(--blue-pale);color:#185FA5;">Inversión</div><div class="fact-num" style="color:var(--blue);">7×</div><h3>Retorno por invertir en educación</h3><p>Por cada peso invertido en educación básica de calidad, la sociedad recibe hasta 7 veces más en bienestar y desarrollo.</p></div>
+        <div class="fact-card reveal" style="transition-delay:.12s"><div class="fact-pill" style="background:var(--pink-pale);color:#993556;">Oportunidades</div><div class="fact-num" style="color:var(--pink);">+40%</div><h3>Más oportunidades para los preparados</h3><p>Los niños con habilidades socioemocionales sólidas tienen 40% más probabilidades de alcanzar sus metas de vida adulta.</p></div>
+        <div class="fact-card reveal" style="transition-delay:.20s"><div class="fact-pill" style="background:var(--green-pale);color:#3B6D11;">Hábitos</div><div class="fact-num" style="color:var(--green);">100%</div><h3>De los buenos hábitos empiezan aquí</h3><p>La disciplina, la lectura y el gusto por aprender se forjan en los primeros años escolares y permanecen para siempre.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- GALERÍA -->
+<section class="section" id="galeria">
+  <div class="container">
+    <div style="text-align:center;max-width:540px;margin:0 auto 44px;" class="reveal">
+      <div class="tag">Galería</div>
+      <h2 class="section-title">La vida en Colegio Monarca</h2>
+      <p class="section-lead" style="margin:12px auto 0;">Espacios pensados para el aprendizaje, la convivencia y el crecimiento de cada alumno.</p>
+    </div>
+    <div class="gal-grid reveal" style="transition-delay:.1s">
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&auto=format&fit=crop&q=80" alt="Alumnos en clase" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="gal-ph" style="display:none;"><span>🏫</span><span>Instalaciones</span></div>
+        <div class="gal-overlay"><span>Ver galería</span></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=500&auto=format&fit=crop&q=80" alt="Actividades artísticas" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="gal-ph" style="display:none;"><span>🎨</span><span>Arte</span></div>
+        <div class="gal-overlay"><span>Ver galería</span></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1604881988758-f76ad2f7aac1?w=500&auto=format&fit=crop&q=80" alt="Niños en recreo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="gal-ph" style="display:none;"><span>⚽</span><span>Recreo</span></div>
+        <div class="gal-overlay"><span>Ver galería</span></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1560785496-3c9d27877182?w=700&auto=format&fit=crop&q=80" alt="Trabajo en equipo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="gal-ph" style="display:none;"><span>👥</span><span>Equipos</span></div>
+        <div class="gal-overlay"><span>Ver galería</span></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1598257006460-4cd5d043cf49?w=500&auto=format&fit=crop&q=80" alt="Lectura y aprendizaje" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="gal-ph" style="display:none;"><span>📚</span><span>Aprendizaje</span></div>
+        <div class="gal-overlay"><span>Ver galería</span></div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:18px;font-size:.88rem;color:var(--ink-muted);">
+      Síguenos en Instagram
+      <a href="https://www.instagram.com/colegiolamonarca" target="_blank" rel="noopener" style="color:var(--orange);font-weight:800;">@colegiolamonarca</a>
+      para ver más fotos de nuestra comunidad
+    </p>
+  </div>
+</section>
+
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="container">
+    <div class="cta-inner">
+      <div>
+        <h2 class="cta-title">¿Listo para darle a tu hijo<br/>la mejor educación?</h2>
+        <p class="cta-sub">Contáctanos y agenda una visita sin compromiso al colegio.</p>
+      </div>
+      <div class="cta-acts">
+        <a href="#contacto" class="btn btn--white">Solicitar información</a>
+        <a href="tel:+527773852731" class="btn--outline-white">Llamar ahora</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- UBICACIÓN -->
+<section class="section section--cream" id="ubicacion">
+  <div class="container">
+    <div class="map-grid">
+      <div class="reveal">
+        <div class="tag">Ubicación</div>
+        <h2 class="section-title">Encuéntranos en Temixco, Morelos</h2>
+        <p class="section-lead" style="max-width:100%;">Estamos en una ubicación accesible y segura para que puedas traer y recoger a tus hijos con total tranquilidad.</p>
+        <div class="map-details">
+          <div class="map-det"><div class="map-det__icon">📍</div><div><div class="map-det__label">Dirección</div><div class="map-det__val">Adolfo López Mateos No. 32, Acatlipa,<br/>Temixco, Morelos, C.P. 62590</div></div></div>
+          <div class="map-det"><div class="map-det__icon">📞</div><div><div class="map-det__label">Teléfonos</div><div class="map-det__val"><a href="tel:+527773852731" style="color:var(--orange);">(777) 385-2731</a> · <a href="tel:+527352378219" style="color:var(--orange);">(735) 237-8219</a></div></div></div>
+          <div class="map-det"><div class="map-det__icon">✉️</div><div><div class="map-det__label">Correo electrónico</div><div class="map-det__val"><a href="mailto:colegiomonarca@yahoo.com" style="color:var(--orange);">colegiomonarca@yahoo.com</a></div></div></div>
+          <div class="map-det"><div class="map-det__icon">🕐</div><div><div class="map-det__label">Horario</div><div class="map-det__val">Lunes a Viernes · Turno Matutino</div></div></div>
+        </div>
+        <div style="margin-top:22px;"><a href="https://www.google.com/maps/dir//18.823482,-99.231069" target="_blank" rel="noopener" class="btn btn--primary">Cómo llegar</a></div>
+      </div>
+      <div class="map-frame reveal" style="transition-delay:.12s">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3773.5!2d-99.231069!3d18.823482!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDQ5JzI0LjUiTiA5OcKwMTMnNTEuOCJX!5e0!3m2!1ses!2smx!4v1700000000000!5m2!1ses!2smx" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicación Colegio Monarca"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACTO -->
+<section class="section" id="contacto">
+  <div class="container">
+    <div style="text-align:center;max-width:540px;margin:0 auto 48px;" class="reveal">
+      <div class="tag">Contacto</div>
+      <h2 class="section-title">¿Tienes dudas?<br/>Con gusto te ayudamos</h2>
+      <p class="section-lead" style="margin:12px auto 0;">Escríbenos o llámanos. Nos encantará explicarte todo sobre el colegio y el proceso de inscripción.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-form reveal">
+        <h3>Solicitar información</h3>
+        <div class="form-row">
+          <div class="form-group"><label for="nombre">Nombre del padre / madre</label><input type="text" id="nombre" placeholder="Ej: María González" autocomplete="name" /></div>
+          <div class="form-group"><label for="telefono">Teléfono</label><input type="tel" id="telefono" placeholder="(777) 000-0000" autocomplete="tel" /></div>
+        </div>
+        <div class="form-group"><label for="email">Correo electrónico</label><input type="email" id="email" placeholder="correo@ejemplo.com" autocomplete="email" /></div>
+        <div class="form-group">
+          <label for="grado">Grado de interés</label>
+          <select id="grado"><option value="">Seleccionar grado</option><option>1.° Primaria</option><option>2.° Primaria</option><option>3.° Primaria</option><option>4.° Primaria</option><option>5.° Primaria</option><option>6.° Primaria</option></select>
+        </div>
+        <div class="form-group"><label for="mensaje">Mensaje (opcional)</label><textarea id="mensaje" placeholder="Cuéntanos en qué podemos ayudarte…"></textarea></div>
+        <button type="button" class="btn btn--primary" style="width:100%;" id="submitBtn" onclick="handleSubmit()">Enviar solicitud</button>
+      </div>
+
+      <div class="reveal" style="transition-delay:.12s">
+        <div class="tag">Canales de contacto</div>
+        <h3 style="font-family:var(--ff-serif);font-size:1.5rem;font-weight:600;color:var(--ink);margin-top:6px;margin-bottom:6px;">Estamos aquí para ti</h3>
+        <p style="font-size:.9rem;color:var(--ink-muted);line-height:1.75;margin-bottom:18px;">No dudes en contactarnos por el canal que sea más cómodo. Respondemos en horario escolar.</p>
+
+        <a href="tel:+527773852731" class="channel" style="text-decoration:none;"><div class="channel__ico">📞</div><div><div class="channel__label">Teléfono</div><div class="channel__val">(777) 385-2731 · (735) 237-8219</div></div></a>
+        <a href="mailto:colegiomonarca@yahoo.com" class="channel" style="text-decoration:none;"><div class="channel__ico">✉️</div><div><div class="channel__label">Correo electrónico</div><div class="channel__val">colegiomonarca@yahoo.com</div></div></a>
+        <div class="channel"><div class="channel__ico">📍</div><div><div class="channel__label">Visítanos</div><div class="channel__val">Adolfo López Mateos #32, Acatlipa, Temixco</div></div></div>
+        <a href="https://wa.me/527773852731?text=Hola,%20me%20interesa%20información%20sobre%20Colegio%20Monarca" target="_blank" rel="noopener" class="channel" style="text-decoration:none;"><div class="channel__ico" style="background:var(--green-pale);">💬</div><div><div class="channel__label">WhatsApp</div><div class="channel__val">Escríbenos directo por WhatsApp</div></div></a>
+
+        <p style="font-size:.78rem;font-weight:800;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.08em;margin-top:20px;margin-bottom:12px;">Redes sociales</p>
+        <div class="social-row">
+          <a href="https://www.facebook.com/colegiomonarca12/" target="_blank" rel="noopener" class="soc-btn" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/colegiolamonarca" target="_blank" rel="noopener" class="soc-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2" style="fill:none"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" stroke="currentColor" stroke-width="2" fill="none"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </a>
+          <a href="https://escuelasmex.com/directorio/17PPR0200Z/monarca" target="_blank" rel="noopener" class="soc-btn" aria-label="Web">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" stroke="currentColor" stroke-width="2"/></svg>
+          </a>
+          <a href="https://wa.me/527773852731" target="_blank" rel="noopener" class="soc-btn" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.099 1.508 5.815L.057 23.022a.75.75 0 00.921.921l5.207-1.451A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22.05A10.05 10.05 0 012 12 10.05 10.05 0 0112 1.95 10.05 10.05 0 0122.05 12 10.05 10.05 0 0112 22.05z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand">Colegio Monarca</div>
+        <div class="footer__tagline">"Vive, Construye, Transforma"</div>
+        <div class="footer__socials">
+          <a href="https://www.facebook.com/colegiomonarca12/" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/colegiolamonarca" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="rgba(255,255,255,.5)" stroke-width="2" style="fill:none"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" stroke="rgba(255,255,255,.5)" stroke-width="2" fill="none"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="rgba(255,255,255,.5)" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </a>
+          <a href="https://wa.me/527773852731" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="rgba(255,255,255,.5)"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.099 1.508 5.815L.057 23.022a.75.75 0 00.921.921l5.207-1.451A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+          </a>
+          <a href="mailto:colegiomonarca@yahoo.com" aria-label="Correo">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="rgba(255,255,255,.5)" stroke-width="2"/><polyline points="22,6 12,13 2,6" stroke="rgba(255,255,255,.5)" stroke-width="2"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <div class="footer__col-title">Navegación</div>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#quienes-somos">Quiénes somos</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#beneficios">Beneficios</a></li>
+          <li><a href="#galeria">Galería</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <div class="footer__col-title">Información</div>
+        <ul>
+          <li><a href="#ubicacion">Ubicación</a></li>
+          <li><a href="#contacto">Inscripciones</a></li>
+          <li><a href="#datos-curiosos">Datos curiosos</a></li>
+          <li><a href="#contacto">Aviso de privacidad</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <div class="footer__col-title">Contacto</div>
+        <ul>
+          <li><a href="tel:+527773852731">(777) 385-2731</a></li>
+          <li><a href="tel:+527352378219">(735) 237-8219</a></li>
+          <li><a href="mailto:colegiomonarca@yahoo.com">colegiomonarca@yahoo.com</a></li>
+          <li><a href="https://www.google.com/maps/dir//18.823482,-99.231069" target="_blank" rel="noopener">Cómo llegar</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__copy">© 2024 Colegio Monarca · Temixco, Morelos · CCT 17PPR0200Z</div>
+      <div class="footer__legal">
+        <a href="#contacto">Aviso de privacidad</a>
+        <a href="#contacto">Términos de uso</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="alert">Mensaje enviado — te contactaremos pronto.</div>
+
+<script>
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 30), { passive: true });
+  nav.classList.toggle('scrolled', scrollY > 30);
+
+  const burger = document.getElementById('burger');
+  const menu   = document.getElementById('mobileMenu');
+  let open = false;
+  burger.addEventListener('click', () => {
+    open = !open;
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    open = false; menu.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }));
+
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  const links = document.querySelectorAll('.nav__links a');
+  document.querySelectorAll('section[id]').forEach(s => {
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) links.forEach(l => l.style.color = l.getAttribute('href') === `#${e.target.id}` ? 'var(--orange)' : '');
+    }), { rootMargin: '-40% 0px -55% 0px' }).observe(s);
+  });
+
+  function handleSubmit() {
+    const nombre = document.getElementById('nombre').value.trim();
+    const tel    = document.getElementById('telefono').value.trim();
+    const email  = document.getElementById('email').value.trim();
+    if (!nombre || !tel || !email) { alert('Por favor completa nombre, teléfono y correo.'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('Ingresa un correo electrónico válido.'); return; }
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Enviando…'; btn.disabled = true;
+    setTimeout(() => {
+      ['nombre','telefono','email','grado','mensaje'].forEach(id => { const el = document.getElementById(id); if(el) el.value=''; });
+      btn.textContent = 'Enviar solicitud'; btn.disabled = false;
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4000);
+    }, 1200);
+  }
+</script>
+</body>
+</html>
